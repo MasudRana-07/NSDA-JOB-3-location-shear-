@@ -2,6 +2,7 @@ package com.example.google_location_sharing_app
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import androidx.lifecycle.ViewModelProvider
 
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
@@ -9,8 +10,6 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MarkerOptions
-import com.example.google_location_sharing_app.databinding.ActivityMapsBinding
-import androidx.lifecycle.ViewModelProvider
 
 
 class MapsActivity : AppCompatActivity(), OnMapReadyCallback {
@@ -18,8 +17,10 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback {
     private lateinit var googleMap: GoogleMap
     private lateinit var firestoreViewModel: FirestoreViewModel
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         setContentView(R.layout.activity_maps)
 
         firestoreViewModel = ViewModelProvider(this).get(FirestoreViewModel::class.java)
